@@ -5,15 +5,17 @@ const SELL_RATIO= 0.5
 var tokens = 0
 signal tokens_changed(new_tokens: float)
 var SHOP := [
-	{"id": "gpu", "name": "GPU", "base cost": 10, "rate": .05, "count": 0, "mult": 1.0, "revealed": false},
-	{"id": "rack", "name": "Server Rack", "base cost": 100, "rate": .3, "count": 0, "mult":1.0, "revealed": false},
-	{"id": "datacenter", "name": "Datacenter", "base cost":1500, "rate": 1, "count":0, "mult":1.0, "revealed": false}
+	{"id": "gpu", "name": "GPU", "base cost": 10, "rate": .05, "count": 0, "mult": 1.0, "revealed": false, "desc":"attention is all you need.. +1000 of these"},
+	{"id": "rack", "name": "Server Rack", "base cost": 100, "rate": .3, "count": 0, "mult":1.0, "revealed": false, "desc":"get it while you can!"},
+	{"id": "datacenter", "name": "Datacenter", "base cost":1500, "rate": 1, "count":0, "mult":1.0, "revealed": false, "desc":"built in a rich NOVA suburban neighborhood"}
 ]
 var UPGRADES := [
-	{"id": "cuda", "name": "CUDA Cores (GPU x2)", "cost": 100, "bought": false, "target": "gpu", "mult": 2.0, "revealed":false}
+	{"id": "cuda", "name": "CUDA Cores (GPU x2)", "cost": 100, "bought": false, "target": "gpu", "mult": 2.0, "revealed":false, "desc":"how many cores you said??"},
+	{"id": "prompt_eng", "name": "Prompt Engineering", "cost":50, "target":"click", "mult":2.0, "bought":false, "revealed":false, "desc":""}
 ]
 var lifetime_tokens = 0.0
 var model_version=0.0
+var click_power =1.0
 
 func sell_price(item:Dictionary)->float:
 	return item["base cost"]*pow(1.15, item.count-1)*SELL_RATIO
@@ -35,6 +37,7 @@ func prestige():
 	model_version += prestige_points()
 	tokens=0
 	lifetime_tokens=0
+	click_power=1.0
 	for item in SHOP:
 		item.count=0
 		item.mult=1.0
@@ -101,7 +104,10 @@ func buy_upgrade(item_id: String):
 		item.bought = true
 		add_tokens(-item.cost)
 		tokens_changed.emit(tokens)
-		get_item(item.target).mult *= item.mult
+		if item.target=="click":
+			click_power*=item.mult
+		else:
+			get_item(item.target).mult *= item.mult
 	else:
 		return
 		
@@ -138,6 +144,12 @@ func _notification(what):
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		save_game()
 		
-#func _on_tokens_changed():
-	
-	
+func format_num(n: float)-> String:
+	var suffixes = ["", "K", "M", "B", "T", "Qa", "Qi"]
+	var i = 0
+	while abs(n)>=1000 and i < suffixes.size()-1:
+		n/=1000
+		i+=1
+	if i==0:
+		return "%d" %n
+	return "%.2f%s" % [n, suffixes[i]]

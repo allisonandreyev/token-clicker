@@ -10,6 +10,7 @@ func _ready() -> void:
 		var row = HBoxContainer.new()
 		var buy_b = Button.new()
 		var sell_b = Button.new()
+		buy_b.tooltip_text=item.desc
 		buy_b.pressed.connect(GameState.buy.bind(item.id))
 		sell_b.pressed.connect(GameState.sell.bind(item.id))
 		row.add_child(buy_b)
@@ -18,6 +19,7 @@ func _ready() -> void:
 		shop_buttons[item.id]= {"row": row, "buy": buy_b, "sell": sell_b}
 	for item in GameState.UPGRADES:
 		var b = Button.new()
+		b.tooltip_text=item.desc
 		b.pressed.connect(GameState.buy_upgrade.bind(item.id))
 		$CanvasLayer/UI/Upgrades.add_child(b)
 		upgrade_buttons[item.id]=b
@@ -29,7 +31,7 @@ func update_shop():
 	for item in GameState.SHOP:
 		var price=GameState.cost(item)
 		var buy_b=shop_buttons[item.id]["buy"]
-		buy_b.text = "%s (Current Stock: %d) (Buy $%d)" % [item.name, item.count, price]
+		buy_b.text = "%s (Current Stock: %d) (Buy $%s)" % [item.name, item.count, GameState.format_num(price)]
 		buy_b.disabled=GameState.tokens<price
 		var sell_b = shop_buttons[item.id]["sell"]
 		sell_b.text = "Sell $%d" % GameState.sell_price(item)
@@ -54,10 +56,10 @@ func _process(delta: float) -> void:
 	
 func _on_tokens_changed(amount: float):
 	#GameState.add_tokens(amount);
-	$CanvasLayer/UI/VBoxContainer/Label.text = "Tokens: %.f" % GameState.tokens
-	$CanvasLayer/UI/VBoxContainer/RateLabel.text = "%.1f tokens/sec" % GameState.total_rate()
+	$CanvasLayer/UI/VBoxContainer/Label.text = "Tokens: %s" % GameState.format_num(GameState.tokens)
+	$CanvasLayer/UI/VBoxContainer/RateLabel.text = "%s tokens/sec" % GameState.format_num(GameState.total_rate())
 	var pts = GameState.prestige_points()
-	$CanvasLayer/UI/VBoxContainer/Prestige.text = "Release v%d (+%d)" % [GameState.model_version, pts]
+	$CanvasLayer/UI/VBoxContainer/Prestige.text = "Release v%d (+%s)" % [GameState.model_version, GameState.format_num(pts)]
 	$CanvasLayer/UI/VBoxContainer/Prestige.disabled = pts < 1
 	update_shop()
 	update_upgrades()
