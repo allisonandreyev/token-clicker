@@ -16,6 +16,7 @@ AI was used for minor debugging and version controls. All underlying algorithms 
 # Dev Logs
 Dec 29, 3:05 PM
 +3h
+
 today i started off making token-clicker! there's a lot of updates:
 - added 'prompt' button to earn primary currency (tokens) & clicking animation
 - added upgrades shop & items shop, currently with gpu, datacenter, and compute_rack
