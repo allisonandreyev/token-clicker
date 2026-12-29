@@ -4,7 +4,7 @@
 ![Alt text](game.png)
 
 ### Description:
-The 'Token Clicker' is a cookie-clicker style game which adds an AI theme. The main currency is tokens which can be collected through prompting. Once the player has accumulated enough tokens, they can buy shop items like GPUs and data centers (more to come later) as well as upgrades like click-multipliers. In the future, there will be blitz events and mini-games embedded within the game!
+The 'Token Clicker' is a cookie-clicker style game which adds an AI theme. The main currency is tokens which can be collected through prompting. Once the player has accumulated enough tokens, they can buy shop items like GPUs and data centers (more to come later) as well as upgrades like click-multipliers. The upgrades will only become visible once the user has at least 30% of their total cost saved up & once they become visible, they will remain visible. In the future, there will be blitz events and mini-games embedded within the game!
 
 ### Installation
 This project runs on Godot 4.8. To install the project, clone this repository and import the project into the Godot Engine. From there, you can preview the game using Godot's play button (the main scene is main.tscn). You can also play the project on the web on the itch: [here](https://allisonandreyev.itch.io/token-clicker).
