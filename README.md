@@ -1,6 +1,8 @@
 # Token Clicker
 **By Allison Andreyev**
 
+![Alt text](game.png)
+
 ### Description:
 The 'Token Clicker' is a cookie-clicker style game which adds an AI theme. The main currency is tokens which can be collected through prompting. Once the player has accumulated enough tokens, they can buy shop items like GPUs and data centers (more to come later) as well as upgrades like click-multipliers. In the future, there will be blitz events and mini-games embedded within the game!
 
