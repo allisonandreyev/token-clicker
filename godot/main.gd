@@ -48,6 +48,9 @@ func update_upgrades():
 		var b = upgrade_buttons[item.id]
 		b.text = "%s (%d)" % [item.name, price]
 		b.disabled=GameState.tokens<price
+		
+		if GameState.tokens>=.3*price:
+			item.revealed=true
 		b.visible = item.revealed and not item.bought
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

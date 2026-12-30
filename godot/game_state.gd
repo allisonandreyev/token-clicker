@@ -145,6 +145,8 @@ func _notification(what):
 		save_game()
 		
 func format_num(n: float)-> String:
+	if n<1:
+		return "%f" %n
 	var suffixes = ["", "K", "M", "B", "T", "Qa", "Qi"]
 	var i = 0
 	while abs(n)>=1000 and i < suffixes.size()-1:
